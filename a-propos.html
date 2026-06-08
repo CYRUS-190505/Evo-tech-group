@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>À propos — Alibaba Chez Vous</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #FAFAF8;
+      color: #1A1A1A;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Variables ── */
+    :root {
+      --rouge: #CC3300;
+      --rouge-hover: #B02A00;
+      --rouge-light: #FFF0EC;
+      --blanc: #FFFFFF;
+      --gris-clair: #F4F3EF;
+      --gris-texte: #6B6B68;
+      --bordure: rgba(0,0,0,0.10);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    /* ══════════════════════════════
+       NAVBAR
+    ══════════════════════════════ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--bordure);
+      padding: 0 2rem;
+    }
+    .navbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--rouge);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: #444;
+      padding: 6px 14px;
+      border-radius: 100px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--rouge-light);
+      color: var(--rouge);
+    }
+    .nav-cta {
+      background: var(--rouge);
+      color: #fff !important;
+      padding: 8px 18px !important;
+      border-radius: 100px !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      transition: background 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--rouge-hover) !important; color: #fff !important; }
+
+    /* burger */
+    .burger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #333;
+      border-radius: 2px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: #fff;
+      border-bottom: 1px solid var(--bordure);
+      padding: 1rem 2rem 1.5rem;
+    }
+    .mobile-menu a {
+      padding: 10px 0;
+      font-size: 15px;
+      color: #333;
+      border-bottom: 1px solid var(--bordure);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu.open { display: flex; }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      background: linear-gradient(135deg, #CC3300 0%, #FF5522 100%);
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 35%;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .hero-inner {
+      max-width: 750px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: #fff;
+      margin-bottom: 1.25rem;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.75;
+      max-width: 620px;
+    }
+
+    /* ══════════════════════════════
+       MAIN CONTENT
+    ══════════════════════════════ */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      font-size: 15px;
+      color: var(--gris-texte);
+      margin-bottom: 2.5rem;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 3.5rem;
+    }
+    .stat-card {
+      background: var(--blanc);
+      border: 1px solid var(--bordure);
+      border-radius: var(--radius);
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--rouge);
+      display: block;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--gris-texte);
+    }
+
+    /* Avantages cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 3.5rem;
+    }
+    .card {
+      background: var(--blanc);
+      border: 1px solid var(--bordure);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+    }
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--rouge-light);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .card-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--rouge);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 13px;
+      color: var(--gris-texte);
+      line-height: 1.6;
+    }
+
+    /* Mission block */
+    .mission-block {
+      background: var(--gris-clair);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      margin-bottom: 3.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .mission-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .mission-block p {
+      font-size: 15px;
+      color: var(--gris-texte);
+      line-height: 1.75;
+    }
+    .mission-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mission-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #333;
+    }
+    .mission-list li::before {
+      content: '✓';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      background: var(--rouge);
+      color: #fff;
+      font-size: 12px;
+      border-radius: 50%;
+      margin-top: 1px;
+    }
+
+    /* CTA */
+    .cta-block {
+      background: linear-gradient(135deg, #CC3300, #FF5522);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .cta-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .cta-block p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 12px 22px;
+      border-radius: 100px;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+    .btn-wa:hover { opacity: 0.88; }
+    .btn-wa svg { width: 20px; height: 20px; fill: #fff; }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    .footer-pro { background: #1f1a15; color: #f5e8d9; }
+    .footer-pro .footer-inner { padding: 60px 2rem; max-width: 1100px; margin: 0 auto; }
+    .footer-grid,
+    .footer-grid--wide { display: grid; gap: 24px; }
+    .footer-grid--wide { grid-template-columns: 1.7fr 1fr 1fr 1.2fr; }
+    .footer-column h4 { color: #fff; margin-bottom: 18px; font-size: 1rem; }
+    .footer-column p,
+    .footer-column li,
+    .footer-column a { color: #d1bfae; }
+    .footer-column a { text-decoration: none; }
+    .footer-column ul { list-style: none; padding: 0; }
+    .footer-column ul li { margin-bottom: 10px; }
+    .footer-social { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+    .footer-social .social-icon { display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; border-radius: 50%; background: #fff; color: #1f1a15; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 999px; border: none; font-weight: 600; text-decoration: none; transition: opacity 0.2s ease; }
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: #cc3300; color: #fff; }
+    .btn-whatsapp { background: #25d366; color: #1f1a15; }
+    .footer-newsletter p { margin-bottom: 14px; }
+    .footer-newsletter form { display: grid; gap: 12px; }
+    .footer-newsletter input { width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #fff; padding: 12px; }
+    .footer-newsletter input::placeholder { color: rgba(255,255,255,0.7); }
+    .footer-newsletter button { width: 100%; padding: 12px; border-radius: 10px; border: none; background: #cc3300; color: #fff; cursor: pointer; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-bottom p { font-size: 12px; color: #666; }
+    .footer-rouge { color: var(--rouge); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid { grid-template-columns: 1fr; }
+      .mission-block { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .cta-block { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 3.5rem 1.25rem 3rem; }
+      .section { padding: 2.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">A Propos de nous</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="produit.html">Produits</a></li>
+        <li><a href="commandes.html">Passer Commande</a></li>
+        <li><a href="a-propos.html" class="active">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <a href="https://wa.me/2250778760592?text=Bonjour%20Alibaba%20chez%20vous%2C%20je%20souhaite%20passer%20une%20commande."
+             target="_blank" class="nav-cta">WhatsApp</a>
+        </li>
+      </ul>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Accueil</a>
+    <a href="produit.html">Produits</a>
+    <a href="commandes.html">Commander</a>
+    <a href="a-propos.html">À propos</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://wa.me/2250778760592?text=Bonjour%20Alibaba%20chez%20vous%2C%20je%20souhaite%20passer%20une%20commande."
+       target="_blank" style="color:#25D366; font-weight:500;">WhatsApp ↗</a>
+  </div>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">Notre histoire</span>
+      <h1>Votre passerelle vers les meilleurs produits internationaux</h1>
+      <p>Evo tech group Chez Vous est une plateforme moderne spécialisée dans la vente de produits tendance et l'accompagnement des clients souhaitant commander directement depuis la Chine. Des articles de qualité à des prix accessibles, livrés partout en Côte d'Ivoire.</p>
+    </div>
+  </section>
+
+  <!-- ══ STATS ══ -->
+  <div class="section" style="padding-bottom: 0;">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-num">500+</span>
+        <div class="stat-label">Clients satisfaits</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">24h</span>
+        <div class="stat-label">Livraison Abidjan</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">7+</span>
+        <div class="stat-label">Catégories phares</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">100%</span>
+        <div class="stat-label">Satisfaction garantie</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ POURQUOI NOUS CHOISIR ══ -->
+  <div class="section">
+    <h2 class="section-title">Pourquoi nous choisir</h2>
+    <p class="section-sub">Avec Evo tech group, profitez d'un service complet et fiable.</p>
+
+    <div class="cards-grid">
+      <!-- Produits modernes -->
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3>Produits modernes</h3>
+        <p>Articles tendance et de qualité soigneusement sélectionnés pour vous.</p>
+      </div>
+
+      <!-- Prix avantageux -->
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <h3>Prix avantageux</h3>
+        <p>Tarifs compétitifs en détail et en gros, pour particuliers et revendeurs.</p>
+      </div>
+
+      <!-- Commandes Chine -->
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        </div>
+        <h3>Commandes Chine</h3>
+        <p>Assistance complète pour vos achats directement depuis la Chine.</p>
+      </div>
+
+      <!-- Service client -->
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <h3>Service client</h3>
+        <p>Une équipe réactive à votre écoute à tout moment de la journée.</p>
+      </div>
+
+      <!-- Livraison fiable -->
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8zM5.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM18.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+        </div>
+        <h3>Livraison fiable</h3>
+        <p>Livraison rapide et sécurisée partout en Côte d'Ivoire.</p>
+      </div>
+
+      <!-- Achat sécurisé -->
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <h3>Achat sécurisé</h3>
+        <p>Transactions sûres et service simple pour votre tranquillité d'esprit.</p>
+      </div>
+    </div>
+
+    <!-- Mission -->
+    <div class="mission-block">
+      <div>
+        <h2>Notre mission</h2>
+        <p>Faciliter les achats internationaux pour les particuliers, revendeurs et entreprises en Côte d'Ivoire grâce à un service simple, rapide et sécurisé. Nous croyons que chacun mérite d'accéder aux meilleurs produits du monde, sans complexité.</p>
+      </div>
+      <ul class="mission-list">
+        <li>Sélection rigoureuse des meilleurs produits</li>
+        <li>Prix transparents, sans frais cachés</li>
+        <li>Livraison 24h sur Abidjan</li>
+        <li>Accompagnement personnalisé à chaque commande</li>
+        <li>Service disponible 7j/7</li>
+      </ul>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-block">
+      <div>
+        <h3>Prêt à commander ?</h3>
+        <p>Contactez-nous directement sur WhatsApp pour passer votre commande ou poser vos questions.</p>
+      </div>
+      <a href="https://wa.me/2250778760592?text=Bonjour%20Alibaba%20chez%20vous%2C%20je%20souhaite%20passer%20une%20commande."
+         target="_blank" class="btn-wa">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.553 4.1 1.522 5.827L.057 23.8a.5.5 0 00.613.613l5.973-1.465A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.936 9.936 0 01-5.073-1.392l-.364-.216-3.772.925.942-3.772-.235-.375A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+        </svg>
+        Nous contacter sur WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer-pro">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid--wide">
+        <div class="footer-column footer-brand">
+          <h4>Evo tech group</h4>
+          <p>Votre partenaire confiance pour l'achat, la livraison et le suivi de produits de qualité.</p>
+          <div class="footer-social">
+            <a href="https://wa.me/2250778760592" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i>&nbsp; WhatsApp</a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-column footer-links">
+          <h4>Navigation rapide</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="produit.html">Produits</a></li>
+            <li><a href="commande.html">Passer Commande</a></li>
+            <li><a href="livraison.html">Livraison</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column footer-contact">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+2250778760592"><i class="fas fa-phone-alt"></i>&nbsp; +225 07 78 76 05 92</a></li>
+            <li><a href="mailto:contact@evotechgroup.com"><i class="fas fa-envelope"></i>&nbsp; contact@evotechgroup.com</a></li>
+            <li><i class="fas fa-map-marker-alt"></i>&nbsp; Abidjan & Arrah</a></li>
+          </ul>
+        </div>
+        <div class="footer-column footer-newsletter">
+          <h4>Recevez nos offres</h4>
+          <p>Entrez votre numéro pour recevoir les promos directement sur WhatsApp.</p>
+          <form id="footerNewsletter" class="newsletter-form" onsubmit="event.preventDefault(); window.open('https://wa.me/2250778760592?text='+encodeURIComponent('Je souhaite recevoir les promos: '+ (document.getElementById('newsPhone').value||'')) ,'_blank');">
+            <input id="newsPhone" type="tel" placeholder="+225 07 78 ..." required>
+            <button class="btn btn-primary" type="submit">Envoyer</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom footer-bottom--split">
+        <p>© 2026 Evo tech group. Tous droits réservés.</p>
+        <p>Livraison rapide · Paiement sécurisé · Support 7j/7</p>
+        <p>DEVELOPPE PAR KOFFI JEAN-CYRUS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══ SCRIPT burger menu ══ -->
+  <script>
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    burger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      burger.classList.toggle('active');
+    });
+
+    // Fermer le menu mobile après un clic sur un lien
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        burger.classList.remove('active');
+      });
+    });
+
+    // Fermer le menu en appuyant sur Échap
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        mobileMenu.classList.remove('open');
+        burger.classList.remove('active');
+      }
+    });
+  </script>
+
+</body>
+</html>

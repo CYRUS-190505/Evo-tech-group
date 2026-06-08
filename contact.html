@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contactez Evo Tech Group pour vos commandes et questions.">
+  <title>Contact - Evo Tech Group</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="main-header">
+    <a class="logo" href="index.html">Evo tech group</a>
+    <nav class="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="produit.html">Produits</a>
+      <a href="commande.html">Passer Commande</a>
+      <a href="livraison.html">Livraison</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="a-propos.html">À propos</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Accueil</a>
+    <a href="produit.html">Produits</a>
+    <a href="commande.html">Passer Commande</a>
+    <a href="livraison.html">Livraison</a>
+    <a href="contact.html">Contact</a>
+    <a href="a-propos.html">À propos</a>
+    <a href="https://wa.me/2250778760592" target="_blank" style="color:#25D366; font-weight:500;">WhatsApp ↗</a>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Contactez-nous facilement</h1>
+        <p>Écrivez-nous via WhatsApp ou téléphone pour obtenir de l'aide sur vos commandes, produits ou livraisons.</p>
+        <div class="hero-buttons">
+          <a href="https://wa.me/2250778760592" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="commande.html" class="btn btn-primary">Passer Commande</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="photo1.jpeg" alt="Support client Evo tech group">
+      </div>
+    </section>
+
+    <section class="section contact-main">
+      <div class="section-header">
+        <h2>Nous sommes à votre écoute</h2>
+        <p>Contactez notre équipe par WhatsApp, téléphone ou email pour une réponse rapide et un accompagnement personnalisé.</p>
+      </div>
+      <div class="contact-panel">
+        <div class="contact-details">
+          <article class="contact-card">
+            <span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+            <h3>Adresse</h3>
+            <p>Abidjan & Arrah, Côte d'Ivoire</p>
+          </article>
+          <article class="contact-card">
+            <span class="contact-icon"><i class="fas fa-phone-alt"></i></span>
+            <h3>Téléphone</h3>
+            <p><a href="tel:+2250778760592">+225 07 78 76 05 92</a></p>
+          </article>
+          <article class="contact-card">
+            <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+            <h3>Email</h3>
+            <p><a href="mailto:contact@evotechgroup.com">contact@evotechgroup.com</a></p>
+          </article>
+          <article class="contact-card">
+            <span class="contact-icon"><i class="fas fa-clock"></i></span>
+            <h3>Heures</h3>
+            <p>7j/7 · 24h/24</p>
+          </article>
+        </div>
+        <aside class="contact-card contact-form-card">
+          <span class="eyebrow">Message rapide</span>
+          <h2>Envoyez-nous un message</h2>
+          <p class="contact-form-intro">Dites-nous ce dont vous avez besoin et nous vous répondrons rapidement via WhatsApp ou email.</p>
+          <form id="contactForm" class="contact-form">
+            <div class="form-group">
+              <label for="contactName">Votre nom</label>
+              <input type="text" id="contactName" placeholder="Jean Dupont" required>
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">Téléphone</label>
+              <input type="tel" id="contactPhone" placeholder="+225 07 78 76 05 92" required>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="5" placeholder="Votre question ou message" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Envoyer via WhatsApp</button>
+            <div id="contactSuccess" class="success-message">Message prêt. WhatsApp s'ouvrira.</div>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-pro">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid--wide">
+        <div class="footer-column footer-brand">
+          <h4>Evo tech group</h4>
+          <p>Votre partenaire confiance pour l'achat, la livraison et le suivi de produits de qualité.</p>
+          <div class="footer-social">
+            <a href="https://wa.me/2250778760592" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i>&nbsp; WhatsApp</a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-column footer-links">
+          <h4>Navigation rapide</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="produit.html">Produits</a></li>
+            <li><a href="commande.html">Passer Commande</a></li>
+            <li><a href="livraison.html">Livraison</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+          </ul>
+        </div>
+        <div class="footer-column footer-contact">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+2250778760592"><i class="fas fa-phone-alt"></i>&nbsp; +225 07 78 76 05 92</a></li>
+            <li><a href="mailto:contact@evotechgroup.com"><i class="fas fa-envelope"></i>&nbsp; contact@evotechgroup.com</a></li>
+            <li><i class="fas fa-map-marker-alt"></i>&nbsp; Abidjan & Arrah</a></li>
+          </ul>
+        </div>
+        <div class="footer-column footer-newsletter">
+          <h4>Recevez nos offres</h4>
+          <p>Entrez votre numéro pour recevoir les promos directement sur WhatsApp.</p>
+          <form id="footerNewsletter" class="newsletter-form" onsubmit="event.preventDefault(); window.open('https://wa.me/2250778760592?text='+encodeURIComponent('Je souhaite recevoir les promos: '+ (document.getElementById('newsPhone').value||'')) ,'_blank');">
+            <input id="newsPhone" type="tel" placeholder="+225 07 78 ..." required>
+            <button class="btn btn-primary" type="submit">Envoyer</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom footer-bottom--split">
+        <p>© 2026 Evo tech group. Tous droits réservés.</p>
+        <p>Livraison rapide · Paiement sécurisé · Support 7j/7</p>
+        <p>DEVELOPPE PAR KOFFI JEAN-CYRUS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

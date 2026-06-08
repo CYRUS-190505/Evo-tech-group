@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Passer commande avec Evo Tech Group via WhatsApp.">
+  <title>Passer Commande - Evo Tech Group</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="main-header">
+    <a class="logo" href="index.html">Evo tech group</a>
+    <nav class="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="produit.html">Produits</a>
+      <a href="commande.html" class="active">Passer Commande</a>
+      <a href="livraison.html">Livraison</a>
+      <a href="contact.html">Contact</a>
+      <a href="a-propos.html">À propos</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Accueil</a>
+    <a href="produit.html">Produits</a>
+    <a href="commande.html">Passer Commande</a>
+    <a href="livraison.html">Livraison</a>
+    <a href="contact.html">Contact</a>
+    <a href="a-propos.html">À propos</a>
+    <a href="https://wa.me/2250778760592" target="_blank" style="color:#25D366; font-weight:500;">WhatsApp ↗</a>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Passez votre commande directement sur WhatsApp</h1>
+        <p>Remplissez le formulaire ci-dessous et recevez une commande prête à envoyer à notre service client.</p>
+        <a href="#formulaire-commande" class="btn btn-primary">Commander maintenant</a>
+      </div>
+      <div class="hero-image">
+        <img src="photo4.jpeg" alt="Commande rapide Evo tech group">
+      </div>
+    </section>
+
+    <section class="order-form-section" id="formulaire-commande">
+      <h2 class="section-title">Formulaire de commande</h2>
+      <form id="commandeForm" class="whatsapp-order-form">
+        <div class="form-group">
+          <label for="commandeProduit">Produit</label>
+          <select id="commandeProduit" data-input="product" required>
+            <option value="" disabled selected>Sélectionnez un produit...</option>
+            <option>Sac à main dame (12 000 FCFA)</option>
+            <option>Mixeur 3 en 1 (35 000 FCFA)</option>
+            <option>Batteur de farine (35 000 FCFA)</option>
+            <option>Ouffer mini chaînes (45 000 FCFA)</option>
+            <option>Montre connectée (20 000 FCFA)</option>
+            <option>Ensemble casserole 7 pièces (35 000 FCFA)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="commandePrix">Prix (lu)</label>
+          <input type="text" id="commandePrix" data-input="price" placeholder="Prix affiché" readonly>
+        </div>
+        <div class="form-group">
+          <label for="commandeTel">Téléphone</label>
+          <input type="tel" id="commandeTel" data-input="phone" placeholder="+225 07 78 76 05 92" required>
+        </div>
+        <div class="form-group">
+          <label for="commandeNom">Votre nom</label>
+          <input type="text" id="commandeNom" data-input="name" placeholder="Jean Dupont" required>
+        </div>
+        <div class="form-group">
+          <label for="commandeQuantite">Quantité</label>
+          <input type="number" id="commandeQuantite" data-input="quantity" value="1" min="1" required>
+        </div>
+        <div class="form-group">
+          <label for="commandeAdresse">Adresse de livraison</label>
+          <textarea id="commandeAdresse" data-input="address" rows="4" placeholder="Quartier, ville..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="commandeNotes">Commentaires</label>
+          <textarea id="commandeNotes" data-input="notes" rows="3" placeholder="Précisions sur la commande..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Envoyer la commande via WhatsApp</button>
+        <div id="successMessage" class="success-message" style="display:none;">Message prêt. WhatsApp s'ouvrira pour vous.</div>
+      </form>
+    </section>
+
+    <section class="promo-container">
+      <article class="promo-card green-promo">
+        <div class="promo-text">
+          <h3>Support personnalisé</h3>
+          <p>Accompagnement à chaque étape de votre commande.</p>
+        </div>
+      </article>
+      <article class="promo-card beige-promo">
+        <div class="promo-text">
+          <h3>Livraison rapide</h3>
+          <p>Livraison possible partout en Côte d'Ivoire.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer-pro">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid--wide">
+        <div class="footer-column footer-brand">
+          <h4>Evo tech group</h4>
+          <p>Votre partenaire confiance pour l'achat, la livraison et le suivi de produits de qualité.</p>
+          <div class="footer-social">
+            <a href="https://wa.me/2250778760592" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i>&nbsp; WhatsApp</a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-column footer-links">
+          <h4>Navigation rapide</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="produit.html">Produits</a></li>
+            <li><a href="commande.html">Passer Commande</a></li>
+            <li><a href="livraison.html">Livraison</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column footer-contact">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+2250778760592"><i class="fas fa-phone-alt"></i>&nbsp; +225 07 78 76 05 92</a></li>
+            <li><a href="mailto:contact@evotechgroup.com"><i class="fas fa-envelope"></i>&nbsp; contact@evotechgroup.com</a></li>
+            <li><i class="fas fa-map-marker-alt"></i>&nbsp; Abidjan & Arrah</li>
+          </ul>
+        </div>
+        <div class="footer-column footer-newsletter">
+          <h4>Recevez nos offres</h4>
+          <p>Entrez votre numéro pour recevoir les promos directement sur WhatsApp.</p>
+          <form id="footerNewsletter" class="newsletter-form" onsubmit="event.preventDefault(); window.open('https://wa.me/2250778760592?text='+encodeURIComponent('Je souhaite recevoir les promos: '+ (document.getElementById('newsPhone').value||'')) ,'_blank');">
+            <input id="newsPhone" type="tel" placeholder="+225 07 78 ..." required>
+            <button class="btn btn-primary" type="submit">Envoyer</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom footer-bottom--split">
+        <p>© 2026 Evo tech group. Tous droits réservés.</p>
+        <p>Livraison rapide · Paiement sécurisé · Support 7j/7</p>
+        <p>DEVELOPPE PAR KOFFI JEAN-CYRUS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produits — Evo tech group</title>
+  <meta name="description" content="Catalogue produits — Evo tech group. Découvrez nos best-sellers et passez commande facilement via WhatsApp.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="main-header">
+    <a class="logo" href="index.html">Evo tech group</a>
+    <nav class="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="produit.html" class="active">Produits</a>
+      <a href="commande.html">Passer Commande</a>
+      <a href="livraison.html">Livraison</a>
+      <a href="contact.html">Contact</a>
+      <a href="a-propos.html">À propos</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Accueil</a>
+    <a href="produit.html">Produits</a>
+    <a href="commande.html">Passer Commande</a>
+    <a href="livraison.html">Livraison</a>
+    <a href="contact.html">Contact</a>
+    <a href="a-propos.html">À propos</a>
+    <a href="https://wa.me/2250778760592" target="_blank" style="color:#25D366; font-weight:500;">WhatsApp ↗</a>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Boutique</span>
+        <h1>Produits sélectionnés pour vous</h1>
+        <p class="hero-sub">Qualité, prix compétitifs et livraison rapide — cliquez sur "Commander" pour pré-remplir la page de commande.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">Voir la collection</a>
+          <a href="commande.html" class="btn btn-secondary">Passer Commande</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="photo3.jpeg" alt="Collection produits Evo tech group">
+      </div>
+    </section>
+
+    <section class="section products-section selection-section" id="products">
+      <div class="section-header section-header--wide">
+        <div class="section-header-top">
+          <span class="section-pill">Sélection exclusive</span>
+          <h2 class="section-title">Notre sélection</h2>
+          <p class="section-sub">Découvrez notre collection premium choisie pour son style, sa qualité et son impact. Utilisez les filtres pour trouver l’article parfait.</p>
+        </div>
+        <div class="selection-highlights">
+          <article class="highlight-card">
+            <strong>Qualité garantie</strong>
+            <p>Des produits triés sur le volet par notre équipe.</p>
+          </article>
+          <article class="highlight-card">
+            <strong>Choix tendances</strong>
+            <p>Une sélection moderne pour un look irrésistible.</p>
+          </article>
+          <article class="highlight-card">
+            <strong>Livraison rapide</strong>
+            <p>Commandez aujourd’hui, reçu rapidement en Côte d’Ivoire.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="Rechercher un produit...">
+        </div>
+        <div class="filter-options">
+          <select id="categoryFilter">
+            <option value="">Toutes les catégories</option>
+            <option value="Électroménager">Électroménager</option>
+            <option value="Electronique">Electronique</option>
+            <option value="accessoires">Accessoires</option>
+            <option value="Ustensile de cuisine">Ustensile de cuisine</option>
+            <option value="Moyen de transport">Moyen de transport</option>
+          </select>
+          <select id="priceFilter">
+            <option value="">Filtrer par prix</option>
+            <option value="low">Moins de 5 000 FCFA</option>
+            <option value="high">5 000 FCFA et plus</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Pour modifier un produit, changez data-description et data-features sur chaque article ci-dessous -->
+        <article class="product-card" data-categorie="Electronique" data-prix="25.000 FCFA" data-name="Stabilisation 1000W" data-description="Stabilisateur 1000W premium conçu pour maintenir une tension stable et protéger efficacement vos appareils électriques." data-features="Protection efficace des appareils|Tension stable et fiable|Conception robuste et durable">
+          <div class="product-img-container"><img src="binatone.jpeg" alt="Stabilisation 1000W"></div>
+          <h3>Stabilisation 1000W</h3>
+          <p class="price">25.000 FCFA</p>
+          <div class="card-badges"><span>Meilleure vente</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Stabilisation 1000W&price=25.000%20FCFA">Commander</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-categorie="Électroménager" data-prix="60.000" data-name="Glacière multifonction" data-description="Glacière multifonction premium conçue pour conserver efficacement vos aliments et boissons au frais lors de vos déplacements." data-features="Grande capacité de stockage|Grande capacité de stockage|Transport pratique et confortable">
+          <div class="product-img-container"><img src="termosse.jpeg" alt="Glacière multifonction"></div>
+          <h3>Glacière multifonction</h3>
+          <p class="price">60.000 FCFA</p>
+          <div class="card-badges"><span>Polyvalent</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Glacière%20multifonction&price=60.000%20FCFA">Commander</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-categorie="Electronique" data-prix="35.000" data-name="Caméra solaire" data-description="Caméra solaire premium conçue pour capturer des images de qualité supérieure dans toutes les conditions de lumière." data-features="Capacité de stockage élevée|Facile à utiliser|Performance optimale">
+          <div class="product-img-container"><img src="camera.jpeg" alt="Caméra solaire"></div>
+          <h3>Caméra solaire</h3>
+          <p class="price">35.000 FCFA</p>
+          <div class="card-badges"><span>Écologique</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Caméra%20solaire&price=35.000%20FCFA">Commander</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-categorie="accessoires" data-prix="12000" data-name="Sac à main dame" data-description="Sac à main élégant et pratique, fabriqué pour un style raffiné." data-features="Cuir synthétique|Design moderne|Grand compartiment">
+          <div class="product-img-container"><img src="photo1.jpeg" alt="Sac à main dame"></div>
+          <h3>Sac à main dame</h3>
+          <p class="price">12 000 FCFA</p>
+          <div class="card-badges"><span>Élégant</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Sac%20%C3%A0%20main%20dame&price=12.000%20FCFA">Commander</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-categorie="Électroménager" data-prix="35000" data-name="Mixeur 3 en 1" data-description="Mixeur performant avec 3 fonctions pour préparer smoothies, sauces et soupes." data-features="Puissance 500W|3 vitesses|Facile à nettoyer">
+          <div class="product-img-container"><img src="photo2.jpeg" alt="Mixeur 3 en 1"></div>
+          <h3>Mixeur 3 en 1</h3>
+          <p class="price">35 000 FCFA</p>
+          <div class="card-badges"><span>Polyvalent</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Mixeur%203%20en%201&price=35.000%20FCFA">Commander</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-categorie="Electronique" data-prix="45000" data-name="Ouffer mini" data-description="Ouffer compact pour un usage quotidien, idéal pour une cuisine moderne." data-features="Compact|Léger|Grande autonomie">
+          <div class="product-img-container"><img src="photo5.jpeg" alt="Ouffer"></div>
+          <h3>Ouffer mini</h3>
+          <p class="price">45 000 FCFA</p>
+          <div class="card-badges"><span>Compact</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Ouffer%20mini&price=45.000%20FCFA">Commander</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-categorie="accessoires" data-prix="20.000" data-name="Montre connectée" data-description="Montre connectée avec suivi santé et notifications instantanées." data-features="Étanche|Suivi cardiaque|Notifications intelligentes">
+          <div class="product-img-container"><img src="photo4.jpeg" alt="Montre connectée"></div>
+          <h3>Montre connectée</h3>
+          <p class="price">20 000 FCFA</p>
+          <div class="card-badges"><span>Smart</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Montre%20connect%C3%A9e&price=20.000%20FCFA">Commander</a>
+          </div>
+        </article>
+      <article class="product-card" data-categorie="Ustensile de cuisine" data-prix="38.000" data-name="Complet casserole" data-description="Batterie de cocottes premium conçue pour une cuisson pratique et homogène au quotidien.." data-features="Répartition uniforme de la chaleur|Matériaux résistants et durables|Utilisation pratique au quotidien">
+          <div class="product-img-container"><img src="complet casserole.jpeg" alt="Complet casserole"></div>
+          <h3>Complet casserole</h3>
+          <p class="price">38 000 FCFA</p>
+          <div class="card-badges"><span>Pratique</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Complet%20casserole&price=38.000%20FCFA">Commander</a>
+          </div>
+        </article>
+        <article class="product-card" data-categorie="Electronique" data-prix="50.000" data-name="Ventilateur avec énergie" data-description="Ventilateur efficace avec option d'énergie renouvelable." data-features="Efficace|Éco-responsable|Facile à utiliser">
+          <div class="product-img-container"><img src="ventilateur.jpeg" alt="Ventilateur avec énergie"></div>
+          <h3>Ventilateur avec énergie</h3>
+          <p class="price">50 000 FCFA</p>
+          <div class="card-badges"><span>Éco-responsable</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Ventilateur%20avec%20énergie&price=50.000%20FCFA">Commander</a>
+          </div>
+        </article>
+        <article class="product-card" data-categorie="accessoires" data-prix="48.000" data-name="Valise 3 pièces" data-description="Valise de voyage avec compartiments multiples et design moderne." data-features="Résistante|Spacieuse|Facile à transporter">
+          <div class="product-img-container"><img src="valise.jpeg" alt="Valise 3 pièces"></div>
+          <h3>Valise 3 pièces</h3>
+          <p class="price">48 000 FCFA</p>
+          <div class="card-badges"><span>Pratique</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Ventilateur%20avec%20énergie&price=50.000%20FCFA">Commander</a>
+          </div>
+        </article>
+        <article class="product-card" data-categorie="Electronique" data-prix="75.000" data-name="Techno pop 10" data-description="Téléphone intelligent avec écran OLED et caméra haute résolution." data-features="Résistante|Spacieuse|Facile à transporter">
+          <div class="product-img-container"><img src="telephone.jpeg" alt="Techno pop 10"></div>
+          <h3>Techno pop 10</h3>
+          <p class="price">75 000 FCFA</p>
+          <div class="card-badges"><span>Pratique</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Techno%20pop%2010&price=75.000%20FCFA">Commander</a>
+          </div>
+        </article>
+        <article class="product-card" data-categorie="Electroménager" data-prix="250.000" data-name="Congélateur 300 litres" data-description="Congélateur avec espace de rangement ample et technologie de refroidissement avancée." data-features="Efficace|Durabilité|Facile à utiliser">
+          <div class="product-img-container"><img src="refrigerateur.jpeg" alt="Congélateur 300 litres"></div>
+          <h3>Congélateur 300 litres</h3>
+          <p class="price">250 000 FCFA</p>
+          <div class="card-badges"><span>Pratique</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Congélateur%20300%20litres&price=250.000%20FCFA">Commander</a>
+          </div>
+        </article>
+        <article class="product-card" data-categorie="Electroménager" data-prix="100.000" data-name="Congélateur 96 litres" data-description="Congélateur avec espace de rangement ample et technologie de refroidissement avancée." data-features="Efficace|Durabilité|Facile à utiliser">
+          <div class="product-img-container"><img src="petit format.jpeg" alt="Congélateur 96 litres"></div>
+          <h3>Congélateur 96 litres</h3>
+          <p class="price">100 000 FCFA</p>
+          <div class="card-badges"><span>Pratique</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Congélateur%2096%20litres&price=100.000%20FCFA">Commander</a>
+          </div>
+        </article>
+        <article class="product-card" data-categorie="Moyen de transport" data-prix="520.000" data-name="Moto KTM Dame" data-description="Moto KTM Dame" data-features="Efficace|Durabilité|Facile à utiliser">
+          <div class="product-img-container"><img src="KTM.jpeg" alt="Moto KTM Dame"></div>
+          <h3>Moto KTM Dame</h3>
+          <p class="price">520 000 FCFA</p>
+          <div class="card-badges"><span>Pratique</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Moto%20KTM%20Dame%20520.000%20&price=520.000%20FCFA">Commander</a>
+          </div>
+        </article>
+        <article class="product-card" data-categorie="Moyen de transport" data-prix="1.300.000" data-name="Moto tricycle" data-description="Moto tricycle 1.300.000 " data-features="Efficace|Durabilité|Facile à utiliser">
+          <div class="product-img-container"><img src="moto 3 roues.jpeg" alt="Moto tricycle"></div>
+          <h3>Moto tricycle</h3>
+          <p class="price">1 300 000 FCFA</p>
+          <div class="card-badges"><span>Pratique</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Moto%20tricycle%201.300.000%20&price=1.300.000%20FCFA">Commander</a>
+          </div>
+        </article>
+        <article class="product-card" data-categorie="Électroménager" data-prix="8.000" data-name="Chauffe eau" data-description="Chauffe eau électrique avec résistance en acier inoxydable." data-features="Efficace|Durabilité|Facile à utiliser">
+          <div class="product-img-container"><img src="chauffe eau.jpeg" alt="Chauffe eau"></div>
+          <h3>Chauffe eau</h3>
+          <p class="price">8 000 FCFA</p>
+          <div class="card-badges"><span>Éco-responsable</span></div>
+          <div class="card-actions">
+            <button class="promo-btn" data-action="details">Détails</button>
+            <a class="order-btn" href="commande.html?product=Chauffe%20eau&price=8.000%20FCFA">Commander</a>
+          </div>
+        </article>
+      </div>
+      
+    </section>
+
+    <!-- Product modal -->
+    <div id="productModal" class="modal" aria-hidden="true" style="display:none;">
+      <div class="modal-inner">
+        <button id="modalClose" class="promo-btn" style="float:right;background:#ccc;color:#000;">Fermer</button>
+        <div class="modal-grid">
+          <div class="modal-img"><img id="modalImage" src="" alt=""></div>
+          <div class="modal-content">
+            <h3 id="modalTitle"></h3>
+            <p id="modalPrice" class="price"></p>
+            <p id="modalDesc" class="modal-description"></p>
+            <h4>Points forts</h4>
+            <ul id="modalFeatures" class="modal-features"></ul>
+            <div class="modal-actions">
+              <a id="modalOrder" class="order-btn" href="#">Commander</a>
+              <button id="modalWhats" class="promo-btn">Commander via WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer-pro">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid--wide">
+        <div class="footer-column footer-brand">
+          <h4>Evo tech group</h4>
+          <p>Votre partenaire confiance pour l'achat, la livraison et le suivi de produits de qualité.</p>
+          <div class="footer-social">
+            <a href="https://wa.me/2250778760592" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i>&nbsp; WhatsApp</a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column footer-links">
+          <h4>Navigation rapide</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="produit.html">Produits</a></li>
+            <li><a href="commande.html">Passer Commande</a></li>
+            <li><a href="livraison.html">Livraison</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column footer-contact">
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="fas fa-phone-alt"></i><a href="tel:+2250778760592">+225 07 78 76 05 92</a></li>
+            <li><i class="fas fa-envelope"></i><a href="mailto:contact@evotechgroup.com">contact@evotechgroup.com</a></li>
+            <li><i class="fas fa-map-marker-alt"></i>Abidjan & Arrah</li>
+            <li><i class="fas fa-clock"></i>7j/7 · 8h–20h</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary btn-block">Envoyez-nous un message</a>
+        </div>
+
+        <div class="footer-column footer-newsletter">
+          <h4>Recevez nos offres</h4>
+          <p>Entrez votre numéro pour recevoir les promos directement sur WhatsApp.</p>
+          <form id="footerNewsletter" class="newsletter-form" onsubmit="event.preventDefault(); window.open('https://wa.me/2250778760592?text='+encodeURIComponent('Je souhaite recevoir les promos: '+ (document.getElementById('newsPhone').value||'')) ,'_blank');">
+            <input id="newsPhone" type="tel" placeholder="+225 07 78 ..." required>
+            <button class="btn btn-primary" type="submit">Envoyer</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom footer-bottom--split">
+        <p>© 2026 Evo tech group. Tous droits réservés.</p>
+        <p>Livraison rapide · Paiement sécurisé · Support 7j/7</p>
+    <p>DEVELOPPE PAR KOFFI JEAN-CYRUS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Product filtering, search and modal
+    (function(){
+      const grid = document.getElementById('productsGrid');
+      const search = document.getElementById('searchInput');
+      const category = document.getElementById('categoryFilter');
+      const price = document.getElementById('priceFilter');
+
+      function filter() {
+        const q = (search.value || '').toLowerCase();
+        const cat = category.value;
+        const pr = price.value;
+        Array.from(grid.children).forEach(card => {
+          const name = (card.dataset.name||card.querySelector('h3').innerText).toLowerCase();
+          const catMatch = !cat || card.dataset.categorie === cat;
+          const nameMatch = !q || name.includes(q);
+          const priceNum = parseFloat(card.dataset.prix) || 0;
+          let priceMatch = true;
+          if (pr==='low') priceMatch = priceNum < 20;
+          if (pr==='high') priceMatch = priceNum >= 20;
+          card.style.display = (catMatch && nameMatch && priceMatch) ? 'block' : 'none';
+        });
+      }
+
+      [search, category, price].forEach(el => el && el.addEventListener('input', filter));
+
+      // Modal
+      const modal = document.getElementById('productModal');
+      const modalImage = document.getElementById('modalImage');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalPrice = document.getElementById('modalPrice');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalFeatures = document.getElementById('modalFeatures');
+      const modalOrder = document.getElementById('modalOrder');
+      const modalWhats = document.getElementById('modalWhats');
+      const modalClose = document.getElementById('modalClose');
+
+      function openModal(card){
+        const img = card.querySelector('img').src;
+        const title = card.querySelector('h3').innerText;
+        const priceText = card.querySelector('.price').innerText;
+        modalImage.src = img;
+        modalImage.alt = title;
+        modalTitle.innerText = title;
+        modalPrice.innerText = priceText;
+        modalDesc.innerText = card.dataset.description || 'Produit de qualité, livré rapidement.';
+        const features = (card.dataset.features || '').split('|').filter(Boolean);
+        modalFeatures.innerHTML = features.map(item => `<li>${item}</li>`).join('');
+        const orderHref = card.querySelector('.order-btn').href;
+        modalOrder.href = orderHref;
+        modalWhats.onclick = ()=>{
+          const lines = [`Bonjour, je souhaite commander :`,`- Produit : ${title} (${priceText})`,`- Description : ${modalDesc.innerText}`];
+          window.open('https://wa.me/2250778760592?text='+encodeURIComponent(lines.join('\n')),'_blank');
+        };
+        modal.style.display = 'block';
+        modal.setAttribute('aria-hidden','false');
+      }
+
+      grid.addEventListener('click', (e)=>{
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const card = btn.closest('.product-card');
+        if (card) openModal(card);
+      });
+
+      modalClose.addEventListener('click', ()=>{ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); });
+      modal.addEventListener('click',(e)=>{ if (e.target===modal) { modal.style.display='none'; modal.setAttribute('aria-hidden','true'); } });
+
+      // initial filter
+      filter();
+    })();
+  </script>
+</body>
+</html>
